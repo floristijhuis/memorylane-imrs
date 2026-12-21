@@ -1,0 +1,27 @@
+# Private: curation of the raw data (restricted source data); never published
+0_curation/
+
+# Local configuration (personal paths)
+config.local.yaml
+
+# Data and outputs (downloaded or generated)
+data/
+outputs/
+*.nii
+*.nii.gz
+nilearn_cache/
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.venv/
+
+# OS / editors
+.DS_Store
+.Rhistory
+.vscode/
+.idea/

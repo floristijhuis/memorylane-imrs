@@ -1,0 +1,45 @@
+# Preprocessing configuration for neuro-utils (https://github.com/floristijhuis/neuro-utils, version v1.0.0):
+#   neuro-utils <freesurfer|fmriprep|mriqc|mriqc-group> -c 1_preprocessing/preproc.yaml
+#
+# Reproduces the preprocessing behind the paper: FreeSurfer 7.3.0, fMRIPrep 25.2.3,
+# MRIQC 24.1.0.dev0 (image nipreps/mriqc:24.0.2). The fMRIPrep configuration file (fmriprep.toml) and
+# boilerplate of the original run are in the Zenodo record. No BIDS filter file was used.
+# Edit the paths below.
+
+project: MemoryLane
+bids_dir: /path/to/openneuro/dataset           # raw BIDS (OpenNeuro)
+derivatives_dir: /path/to/derivatives         # outputs go to freesurfer/, fmriprep/, mriqc/
+scratch_dir: /path/to/scratch
+stage_data: true                              # copy inputs to scratch first (faster on network drives)
+log_dir: /path/to/logs
+fs_license: /path/to/freesurfer/license.txt
+
+resources:
+  n_cpus: 16
+  mem_gb: 64
+  omp_nthreads: 8
+
+# All 20 scanned participants (P-codes as in the BIDS dataset); the two excluded for
+# motion are removed at the analysis stage, not here.
+subjects: [P005, P010, P022, P025, P027, P037, P049, P050, P051, P056,
+           P060, P062, P063, P066, P071, P073, P080, P083, P088, P091]
+sessions: []
+
+freesurfer:
+  version: 7.3.0
+  t1w_glob: "sub-{subject}/ses-1/anat/sub-{subject}_ses-1_T1w.nii.gz"
+  args: []
+
+fmriprep:
+  image: nipreps/fmriprep:25.2.3
+  reuse_freesurfer: true
+  # Fieldmap-less SyN-SDC; the acquired PA fieldmaps were ignored (see Methods).
+  args: [--output-spaces, MNI152NLin6Asym, MNI152NLin2009cAsym, T1w, func,
+         fsnative, fsaverage, fsaverage5, fsaverage6,
+         --use-syn-sdc, --force, syn-sdc, --ignore, fieldmaps,
+         --stop-on-first-crash, --verbose]
+
+mriqc:
+  image: nipreps/mriqc:24.0.2
+  args: [--no-sub]
+  group_args: []

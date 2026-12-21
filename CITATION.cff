@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below (preferred citation)."
+title: "memorylane-imrs: analysis code for 'The neural affective signature of negative autobiographical memories shifts following rescripting'"
+type: software
+license: MIT
+repository-code: "https://github.com/floristijhuis/memorylane-imrs"
+authors:
+  - given-names: Floris B.
+    family-names: Tijhuis
+    affiliation: University of Amsterdam
+  - given-names: Lotte E.
+    family-names: Stemerding
+  - given-names: Dalma
+    family-names: Farkas
+  - given-names: Jaap
+    family-names: Lancee
+  - given-names: Inga Marie
+    family-names: Freund
+  - given-names: Merel
+    family-names: Kindt
+  - given-names: Renée M.
+    family-names: Visser
+preferred-citation:
+  type: article
+  title: "The neural affective signature of negative autobiographical memories shifts following rescripting"
+  authors:
+    - given-names: Floris B.
+      family-names: Tijhuis
+    - given-names: Lotte E.
+      family-names: Stemerding
+    - given-names: Dalma
+      family-names: Farkas
+    - given-names: Jaap
+      family-names: Lancee
+    - given-names: Inga Marie
+      family-names: Freund
+    - given-names: Merel
+      family-names: Kindt
+    - given-names: Renée M.
+      family-names: Visser

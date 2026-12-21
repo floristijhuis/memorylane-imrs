@@ -1,0 +1,20 @@
+# Paths to the data. Copy this file to config.local.yaml (git-ignored) and edit the paths there;
+# config.local.yaml takes precedence over this file.
+
+# OpenNeuro dataset (raw BIDS; events and phenotype files are used by the analysis)
+bids_dir: data/openneuro
+
+# Zenodo record: trial-level activity maps, brain masks, individual atlases
+trialmaps_dir: data/zenodo/trialmaps
+atlas_dir: data/zenodo/atlas
+mask_dir: data/zenodo/brain_masks
+qc_dir: data/zenodo/qc
+
+# Preprocessed data (only needed for 2_feature_extraction)
+fmriprep_dir: data/derivatives/fmriprep
+freesurfer_dir: data/derivatives/freesurfer
+mriqc_dir: data/derivatives/mriqc
+visual_qc_file: data/derivatives/mriqc/mriqc_visualchecks_func.csv   # visual ratings of the MRIQC reports
+
+# Outputs of 3_analysis (figures, tables, Source Data, cached permutation results)
+output_dir: outputs
