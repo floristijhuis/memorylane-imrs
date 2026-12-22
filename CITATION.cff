@@ -2,7 +2,20 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the paper below (preferred citation)."
 title: "memorylane-imrs: analysis code for 'The neural affective signature of negative autobiographical memories shifts following rescripting'"
 type: software
+version: 1.0.0
+date-released: "2026-12-22"
 license: MIT
+abstract: >-
+  Analysis code for the MemoryLane fMRI study. Participants recalled emotional film clips and autobiographical
+  memories during fMRI, before and after Imagery Rescripting (ImRs) of one or two negative memories. The code derives
+  individual neural valence templates from film-clip recall, tests whether they generalize to autobiographical
+  memories, and tests whether rescripted memories shift towards the positive template.
+keywords:
+  - fMRI
+  - imagery rescripting
+  - autobiographical memory
+  - emotion
+  - representational similarity analysis
 repository-code: "https://github.com/floristijhuis/memorylane-imrs"
 authors:
   - given-names: Floris B.
