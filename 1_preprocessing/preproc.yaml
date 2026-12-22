@@ -2,8 +2,8 @@
 #   neuro-utils <freesurfer|fmriprep|mriqc|mriqc-group> -c 1_preprocessing/preproc.yaml
 #
 # Reproduces the preprocessing behind the paper: FreeSurfer 7.3.0, fMRIPrep 25.2.3,
-# MRIQC 24.1.0.dev0 (image nipreps/mriqc:24.0.2). The fMRIPrep configuration file (fmriprep.toml) and
-# boilerplate of the original run are in the Zenodo record. No BIDS filter file was used.
+# MRIQC 24.1.0.dev0 (image nipreps/mriqc:24.0.2). The fMRIPrep boilerplate is in the Supplementary Information
+# of the paper. No BIDS filter file was used.
 # Edit the paths below.
 
 project: MemoryLane

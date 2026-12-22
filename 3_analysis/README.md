@@ -1,8 +1,24 @@
 # 3. Analysis
 
-One notebook per part of the Results. Inputs: the Zenodo record (trial maps, brain masks, atlases, QC table) and the
-OpenNeuro events and phenotype files. The participants included in the analyses follow from notebook 0 and
-equal the `included` column of the OpenNeuro `participants.tsv`. Outputs (git-ignored) go to `outputs/`, which holds only:
+One notebook per part of the Results. Inputs:
+
+- **Zenodo record**: trial maps and trial windows, brain masks, individual atlases, QC table. All neural data
+  come from here.
+- **OpenNeuro dataset, tabular files only** (no MRI images):
+  - `participants.tsv` and `phenotype/imrs_session.tsv`, read by every notebook (via `memorylane_imrs.config`): the
+    final sample (`included` column; it equals the exclusions derived in notebook 0) and the rescripted memories of each participant;
+  - `sub-*/ses-*/func/*_events.tsv`, read via `memorylane_imrs.behavior.load_ratings` for the in-scanner ratings;
+    notebook 0 reads them directly for recall durations.
+
+| Notebook | Zenodo | OpenNeuro, besides `participants.tsv` + `phenotype/imrs_session.tsv` |
+|---|---|---|
+| `0_quality_check` | QC table, trial windows | events (recall durations), `participants.tsv` (age, sex) |
+| `1_manipulation_check` | – | events (ratings) |
+| `2a_rsa_film`, `3a_rsa_am`, `4a_valence_templates`, `7_identity_index` | trial maps, masks, atlases | – |
+| `2b_*`, `3b_*`, `4b_*`, `6a_*`, `6b_*` | trial maps, masks, atlases | events (ratings) |
+| `5_imrs_behavioral` | – | events (ratings), `phenotype/imrs_session.tsv` (ImRs-session distress/vividness) |
+
+Outputs (git-ignored) go to `outputs/`, which holds only:
 
 - `outputs/<notebook>/`: the notebook's figures (`.pdf`, `.svg`, `.png`) and tables / Source Data (`.tsv`);
 - `outputs/cache/`: time-consuming results (permutation tests, `.joblib`), loaded on the next run (set `RECOMPUTE = True`
