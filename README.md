@@ -14,7 +14,7 @@ memories shift towards the positive template.
 
 | What | Where | Used by |
 |---|---|---|
-| Raw MRI (BIDS), task events, behavioural phenotype files | OpenNeuro: [10.18112/openneuro.ds009121.v1.0.0](https://doi.org/10.18112/openneuro.ds009121.v1.0.0) | `1_preprocessing` (images), `2_feature_extraction` (events), `3_analysis` (tabular files only, see below) |
+| Raw MRI (BIDS), task events, behavioural phenotype files | OpenNeuro: [ds009121](https://openneuro.org/datasets/ds009121) | `1_preprocessing` (images), `2_feature_extraction` (events), `3_analysis` (tabular files only, see below) |
 | Whole-brain trial-level activity maps, brain masks, individual atlases, per-run quality-control table | Zenodo: [10.5281/zenodo.24310036](https://doi.org/10.5281/zenodo.24310036) | `3_analysis` |
 | Preprocessed data (FreeSurfer, fMRIPrep, MRIQC) | not shared; re-create with `1_preprocessing` | `2_feature_extraction` |
 

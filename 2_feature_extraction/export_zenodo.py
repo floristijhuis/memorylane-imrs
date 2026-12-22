@@ -24,13 +24,13 @@ from pathlib import Path
 
 from memorylane_imrs.paths import CONFIG
 
-OPENNEURO_DOI = "10.18112/openneuro.ds009121.v1.0.0"
+OPENNEURO_URL = "https://openneuro.org/datasets/ds009121"   # no version: README-only snapshots follow
 CODE_URL = "https://github.com/floristijhuis/memorylane-imrs"
 
 README = f"""# MemoryLane: trial-level fMRI activity maps, brain masks and individual atlases
 
 Derived data of the MemoryLane study: fMRI of the recall of emotional film clips and autobiographical memories,
-before and after imagery rescripting. Raw data (BIDS): OpenNeuro, https://doi.org/{OPENNEURO_DOI}. Code that made
+before and after imagery rescripting. Raw data (BIDS): OpenNeuro ds009121, {OPENNEURO_URL}. Code that made
 these files and the analyses of the paper: {CODE_URL}.
 
 All 20 scanned participants are included; the analyses of the paper use the 18 with `included = yes` in the
@@ -78,7 +78,7 @@ DESCRIPTION = {
                     {"Name": "FreeSurfer", "Version": "7.3.0"},
                     {"Name": "fMRIPrep", "Version": "25.2.3"},
                     {"Name": "MRIQC", "Version": "24.1.0.dev0+gd5b13cb5.d20240826"}],
-    "SourceDatasets": [{"DOI": f"doi:{OPENNEURO_DOI}", "URL": f"https://doi.org/{OPENNEURO_DOI}"}],
+    "SourceDatasets": [{"URL": OPENNEURO_URL}],
 }
 
 
